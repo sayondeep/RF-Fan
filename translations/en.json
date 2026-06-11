@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RF Fan",
+        "description": "Select the radio frequency transmitter that fan commands should be sent through.",
+        "data": {
+          "transmitter": "RF transmitter"
+        }
+      }
+    },
+    "abort": {
+      "no_compatible_transmitters": "No compatible 433.92 MHz OOK radio frequency transmitter was found. Set up an ESPHome device with an ir_rf_proxy transmitter first, then try again.",
+      "already_configured": "This transmitter is already configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "led": {
+        "name": "LED"
+      }
+    }
+  }
+}

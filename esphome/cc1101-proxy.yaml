@@ -1,0 +1,71 @@
+esphome:
+  name: cc1101-transceiver
+  friendly_name: CC1101 RF Transceiver
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: arduino
+
+wifi: 
+  ssid:  !secret wifi_ssid
+  password: !secret wifi_password
+  
+logger:
+  hardware_uart: UART0
+
+api:
+  encryption:
+    key: "vymAf1bZ2nL6bgf0NDXtxg0AdZCXxLggP5r/126us3w="
+
+ota:
+  - platform: esphome
+    password: ""
+
+# SPI Bus
+spi:
+  clk_pin: GPIO4
+  mosi_pin: GPIO5
+  miso_pin: GPIO3
+
+# CC1101 radio
+cc1101:
+  id: cc1101_module
+  cs_pin: GPIO0
+  frequency: 433.92MHz
+  output_power: 10
+  modulation_type: ASK/OOK
+  symbol_rate: 5000
+  filter_bandwidth: 200kHz
+
+# Remote Transmitter - CC1101 GDO0. Switches the chip into TX while sending and
+# back to RX idle when done.
+remote_transmitter:
+  id: rf_transmitter
+  pin: GPIO1
+  carrier_duty_percent: 100%
+  on_transmit:
+    then:
+      - cc1101.begin_tx: cc1101_module
+  on_complete:
+    then:
+      - cc1101.begin_rx: cc1101_module
+
+# Expose the CC1101 to Home Assistant as a radio_frequency transmitter entity.
+# Consumer integrations (like the rf_fan custom component) send OOK commands
+# through this, and ESPHome keys them out via the remote_transmitter above.
+radio_frequency:
+  - platform: ir_rf_proxy
+    name: "CC1101 RF Transmitter"
+    frequency: 433.92MHz
+    remote_transmitter_id: rf_transmitter
+    # Retune the CC1101 if a request ever specifies a different carrier frequency.
+    on_control:
+      then:
+        - if:
+            condition:
+              lambda: "return x.get_frequency().has_value() && *x.get_frequency() > 0;"
+            then:
+              - cc1101.set_frequency:
+                  id: cc1101_module
+                  value: !lambda "return *x.get_frequency();"
