@@ -7,7 +7,7 @@ device exposing a CC1101 via the ``ir_rf_proxy`` platform).
 
 from __future__ import annotations
 
-from rf_protocols import OOKCommand
+from rf_protocols.commands.ook import OOKCommand
 
 from homeassistant.components.radio_frequency import async_send_command
 from homeassistant.config_entries import ConfigEntry

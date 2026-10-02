@@ -6,6 +6,6 @@
   "dependencies": ["radio_frequency"],
   "documentation": "https://github.com/home-assistant/core",
   "iot_class": "assumed_state",
-  "requirements": ["rf-protocols==2.2.0"],
+  "requirements": [],
   "version": "1.0.0"
 }

@@ -33,7 +33,7 @@ ESPHome ir_rf_proxy  ──►  remote_transmitter  ──►  CC1101 (GDO0)
 | Home Assistant | 2026.5+ (ships the `radio_frequency` platform) |
 | ESPHome | 2026.5.0+ (ships the `ir_rf_proxy` RF platform) |
 | Hardware | ESP32-C3 + CC1101 433 MHz module + 17.3 cm antenna |
-| Python lib | `rf-protocols==2.2.0` (declared in `manifest.json`, auto-installed) |
+| Python lib | `rf-protocols` (provided by Home Assistant's `radio_frequency` integration; not pinned here) |
 
 There are two parts to set up: the **ESPHome RF proxy** (firmware) and this
 **custom integration** (Home Assistant).
@@ -86,7 +86,7 @@ Home Assistant runs in Docker, so the integration is mounted into the config's
 ```yaml
     volumes:
       - /Users/sayon/apps/homeassistant/config:/config
-      - /Users/sayon/apps/rf_fan:/config/custom_components/rf_fan
+      - /home/sayon/apps/RF-Fan:/config/custom_components/rf_fan
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
 ```
